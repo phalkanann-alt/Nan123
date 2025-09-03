@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Sidebar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --main-bg-color: #f0f4f8;
+            --sidebar-bg-color: #3b82f6; /* A slightly different blue for contrast */
+            --sidebar-item-hover-color: #1d4ed8;
+            --text-color: #ffffff;
+            --active-item-bg: #ffffff;
+            --active-item-text: #3b82f6;
+            --border-radius: 12px;
+            --content-bg-color: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--main-bg-color);
+            color: #334155;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            border-top-left-radius: var(--border-radius);
+            border-bottom-left-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem 0;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .sidebar-nav {
+            flex-grow: 1;
+            padding-right: 1.5rem;
+        }
+
+        .sidebar-nav-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .sidebar-nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-color);
+            text-decoration: none;
+            border-top-right-radius: 9999px;
+            border-bottom-right-radius: 9999px;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .sidebar-link i {
+            margin-right: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-link:hover {
+            background-color: var(--sidebar-item-hover-color);
+        }
+
+        .sidebar-link.active {
+            background-color: var(--active-item-bg);
+            color: var(--active-item-text);
+            font-weight: 600;
+        }
+        
+        .sidebar-link.active .icon {
+            color: var(--active-item-text);
+        }
+
+        .sidebar-bottom {
+            padding: 1.5rem;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .content-header h1 {
+            font-size: 2rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--content-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .card-placeholder {
+            min-height: 150px;
+            border-radius: var(--border-radius);
+            background-color: var(--main-bg-color);
+            border: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+        }
+
+        .content-placeholder {
+            background-color: var(--content-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+        }
+
+        .line-placeholder {
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .line-placeholder:nth-child(1) {
+            width: 80%;
+        }
+        .line-placeholder:nth-child(2) {
+            width: 90%;
+        }
+        .line-placeholder:nth-child(3) {
+            width: 70%;
+        }
+        .line-placeholder:nth-child(4) {
+            width: 85%;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            Sidebar
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="sidebar-nav-list">
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-link active">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-th-large"></i> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-box"></i> Orders
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-cube"></i> Products
+                    </a>
+                </li>
+                <li class="sidebar-nav-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-users"></i> Customers
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-bottom">
+            <a href="#" class="sidebar-link">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="content-header">
+            <div style="height: 20px; width: 150px; background-color: #e2e8f0; border-radius: 10px;"></div>
+        </header>
+
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-placeholder">Card Content</div>
+            </div>
+            <div class="card">
+                <div class="card-placeholder">Card Content</div>
+            </div>
+        </div>
+
+        <div class="content-placeholder">
+            <div class="line-placeholder"></div>
+            <div class="line-placeholder"></div>
+            <div class="line-placeholder"></div>
+            <div class="line-placeholder"></div>
+        </div>
+    </main>
+
+</body>
+</html>

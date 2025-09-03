@@ -1,0 +1,12 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 200vh;
+}
+.sell1{
+  height: 300px;
+  word-wrap: 300px;
+}

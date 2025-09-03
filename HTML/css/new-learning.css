@@ -1,0 +1,29 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.profile{
+    width: 500px;
+    height: 500px;
+    background-image:url(https://cdn.pixabay.com/photo/2021/11/19/20/20/man-6810238_1280.jpg) ;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 50%;
+    position: relative;
+}
+.profile>.status{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: rgb(127, 255, 136);
+    position: absolute;
+    left: 390px;
+    top: 350px;
+}
